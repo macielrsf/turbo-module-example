@@ -1,97 +1,348 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+Aqui está o **README totalmente reescrito, limpo, organizado e profissional**.
+Mantive todo o conteúdo essencial, removi repetições e corrigi seções quebradas.
+Você pode copiar e colar direto no seu projeto.
 
-# Getting Started
+---
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+# Native Local Storage – TurboModule Example
 
-## Step 1: Start Metro
+![React Native](https://img.shields.io/badge/React_Native-0.82.1-blue.svg)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8.3-blue.svg)
+![iOS](https://img.shields.io/badge/iOS-Objective--C++-orange.svg)
+![Android](https://img.shields.io/badge/Android-Kotlin-green.svg)
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+A React Native application demonstrating a custom **TurboModule** that implements synchronous, high-performance native local storage with **Objective-C++** (iOS) and **Kotlin** (Android).
+This project showcases how to create native modules using React Native's **New Architecture** and **Codegen**.
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+---
 
-```sh
-# Using npm
-npm start
+## 📋 Table of Contents
 
-# OR using Yarn
-yarn start
+- [Overview](#overview)
+- [Features](#features)
+- [Architecture](#architecture)
+- [Prerequisites](#prerequisites)
+- [Installation](#installation)
+- [Running the App](#running-the-app)
+- [Project Structure](#project-structure)
+- [TurboModule API](#turbomodule-api)
+- [How It Works](#how-it-works)
+- [Implementation Details](#implementation-details)
+- [App Features](#app-features)
+- [Modifying the App](#modifying-the-app)
+- [Troubleshooting](#troubleshooting)
+- [Learn More](#learn-more)
+- [Contributing](#contributing)
+- [License](#license)
+
+---
+
+## 🎯 Overview
+
+This project demonstrates:
+
+- Creating custom **TurboModules** from scratch
+- Implementing **synchronous** native methods
+- Writing native code for **iOS (Objective-C++)** and **Android (Kotlin)**
+- Using **React Native Codegen** for type-safe bindings
+- Presenting a modern UI to showcase TurboModule operations
+
+---
+
+## ✨ Features
+
+- 🚀 **High Performance** — synchronous native method calls
+- 💾 **Persistent Storage** — survives app reloads and restarts
+- ✏️ **Full CRUD** — create, read, update, delete items
+- 📊 **Performance Metrics** — real-time operation timing
+- 🔄 **Cross-Platform** — iOS + Android
+- 🎨 **Modern UI** — with automatic Dark Mode
+- ⏱️ **Instant Feedback** — operation success indicators
+
+---
+
+## 🏗️ Architecture
+
+```
+┌────────────────────────────────────────────┐
+│           React Native (JS/TS)             │
+│   specs/NativeLocalStorage.ts (Spec)       │
+└───────────────────────┬────────────────────┘
+                        │ Codegen
+──────────────┬─────────┴─────────┬────────────
+              │                   │
+     iOS (Objective-C++)   Android (Kotlin)
+   NSUserDefaults API      SharedPreferences
 ```
 
-## Step 2: Build and run your app
+---
 
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
+## 📦 Prerequisites
 
-### Android
+Make sure you have installed:
+
+- **Node.js ≥ 20**
+- **npm** or **yarn**
+- **React Native CLI**
+- **Xcode ≥ 14** (iOS)
+- **Android Studio ≥ 2022** (Android)
+- **CocoaPods ≥ 1.12**
+- **JDK ≥ 17**
+
+> Follow: [https://reactnative.dev/docs/set-up-your-environment](https://reactnative.dev/docs/set-up-your-environment)
+
+---
+
+## 🚀 Installation
+
+### 1. Clone the repository
 
 ```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
+git clone <your-repo-url>
+cd TurboModuleExample
 ```
 
-### iOS
+### 2. Install JS dependencies
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+```sh
+npm install
+# or
+yarn install
+```
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+### 3. Install iOS dependencies
 
 ```sh
 bundle install
-```
-
-Then, and every time you update your native dependencies, run:
-
-```sh
+cd ios
 bundle exec pod install
+cd ..
 ```
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+---
+
+## 🏃 Running the App
+
+### 1. Start Metro
 
 ```sh
-# Using npm
-npm run ios
+npm start
+# or
+yarn start
+```
 
-# OR using Yarn
+### 2. Run on iOS
+
+```sh
+npm run ios
+# or
 yarn ios
 ```
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+Or open `ios/TurboModuleExample.xcworkspace` in Xcode.
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+### 3. Run on Android
 
-## Step 3: Modify your app
+```sh
+npm run android
+# or
+yarn android
+```
 
-Now that you have successfully run the app, let's make changes!
+Or open the `android/` folder in Android Studio.
 
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
+---
 
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
+## 📁 Project Structure
 
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
+```
+TurboModuleExample/
+├── App.tsx
+├── specs/
+│   └── NativeLocalStorage.ts       # TurboModule spec (TS)
+├── ios/
+│   └── NativeLocalStorage/
+│       ├── RCTNativeLocalStorage.h
+│       └── RCTNativeLocalStorage.mm
+├── android/
+│   └── com/nativelocalstorage/
+│       ├── NativeLocalStorageModule.kt
+│       └── NativeLocalStoragePackage.kt
+└── package.json
+```
 
-## Congratulations! :tada:
+---
 
-You've successfully run and modified your React Native App. :partying_face:
+## 🔌 TurboModule API
 
-### Now what?
+```ts
+setItem(value: string, key: string): void
+getItem(key: string): string | null
+removeItem(key: string): void
+clear(): void
+getAllKeys(): string[]
+```
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+### Example Usage
 
-# Troubleshooting
+```ts
+NativeLocalStorage.setItem('John', 'username');
+const name = NativeLocalStorage.getItem('username');
+NativeLocalStorage.removeItem('username');
+NativeLocalStorage.clear();
+const keys = NativeLocalStorage.getAllKeys();
+```
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+---
 
-# Learn More
+## ⚙️ How It Works
 
-To learn more about React Native, take a look at the following resources:
+### 1. TypeScript Spec
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+Defines the interface for Codegen to produce native bindings.
+
+### 2. Codegen
+
+Automatically creates Objective-C++/Kotlin bindings based on the spec.
+
+### 3. Native Implementation
+
+#### iOS (Objective-C++)
+
+Uses **NSUserDefaults**.
+
+```objc
+- (NSString *)getItem:(NSString *)key {
+  return [self.localStorage stringForKey:key];
+}
+```
+
+#### Android (Kotlin)
+
+Uses **SharedPreferences**.
+
+```kotlin
+override fun setItem(value: String, key: String) {
+  sharedPrefs.edit().putString(key, value).apply()
+}
+```
+
+### 4. Synchronous Execution
+
+All methods run immediately with no Promises or async overhead.
+
+---
+
+## 🛠️ Implementation Details
+
+### iOS Highlights
+
+- NSUserDefaults with isolated suite
+- Thread-safe
+- Uses `NSArray` for keys
+
+### Android Highlights
+
+- Uses SharedPreferences private mode
+- Converts to `WritableNativeArray`
+- Uses `apply()` for async writes
+
+### Performance
+
+- No Bridge overhead
+- Minimal memory footprint
+- Native, platform-optimized storage
+
+---
+
+## 📱 App Features
+
+- Add / Edit / Remove items
+- List all stored items
+- Clear all
+- Operation timing
+- Dark mode
+- Persistent storage
+
+---
+
+## 🔄 Modifying the App
+
+Edit `App.tsx`. Fast Refresh updates automatically.
+
+### Reload shortcuts
+
+- **Android:** press `R` twice or `Cmd/Ctrl + M`
+- **iOS:** press `Cmd + R`
+
+---
+
+## 🐛 Troubleshooting
+
+### CocoaPods issues
+
+```sh
+cd ios
+pod deintegrate
+pod install
+cd ..
+```
+
+### Cache issues
+
+```sh
+# iOS
+cd ios && xcodebuild clean && cd ..
+
+# Android
+cd android && ./gradlew clean && cd ..
+
+# Metro
+npm start -- --reset-cache
+```
+
+### “Native module not found”
+
+- Run `pod install`
+- Rebuild app
+- Clean caches
+
+More help: [https://reactnative.dev/docs/troubleshooting](https://reactnative.dev/docs/troubleshooting)
+
+---
+
+## 📚 Learn More
+
+### React Native
+
+- [https://reactnative.dev](https://reactnative.dev)
+- [https://reactnative.dev/docs/environment-setup](https://reactnative.dev/docs/environment-setup)
+- [https://reactnative.dev/docs/getting-started](https://reactnative.dev/docs/getting-started)
+- [https://reactnative.dev/blog](https://reactnative.dev/blog)
+
+### TurboModules
+
+- [https://reactnative.dev/docs/the-new-architecture/pillars-turbomodules](https://reactnative.dev/docs/the-new-architecture/pillars-turbomodules)
+- [https://reactnative.dev/docs/the-new-architecture/pillars-codegen](https://reactnative.dev/docs/the-new-architecture/pillars-codegen)
+- [https://reactnative.dev/docs/the-new-architecture/landing-page](https://reactnative.dev/docs/the-new-architecture/landing-page)
+
+### Platform Docs
+
+- NSUserDefaults — Apple
+- SharedPreferences — Android
+
+---
+
+## 🤝 Contributing
+
+PRs are welcome!
+
+---
+
+## 📝 License
+
+MIT License — see `LICENSE`.
+
+---
+
+**Made with ❤️ using React Native TurboModules**
